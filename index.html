@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to Dreamland - Where Your Dreams Are Interpreted</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ffffff 0%, #e8f4fd 50%, #cce7ff 100%);
+            font-family: 'Arial', sans-serif;
+            min-height: 100vh;
+            color: #2c3e50;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            background: linear-gradient(45deg, #3498db, #2980b9);
+            color: white;
+            padding: 30px;
+            border-radius: 20px;
+            border: 3px solid #2980b9;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(52, 152, 219, 0.3);
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .panel {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            border: 2px solid #3498db;
+            box-shadow: 0 8px 25px rgba(52, 152, 219, 0.1);
+        }
+
+        .panel h2 {
+            color: #2980b9;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+
+        .dna-input, .dream-input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #3498db;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .dream-input {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #3498db, #2980b9);
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4);
+        }
+
+        .interpretation-result {
+            background: #f8f9fa;
+            border: 2px solid #3498db;
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 20px;
+            display: none;
+        }
+
+        .neural-map {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .brain-region {
+            background: linear-gradient(135deg, #ffffff, #e8f4fd);
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid #3498db;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .brain-region:hover {
+            transform: scale(1.05);
+        }
+
+        .payment-section {
+            background: linear-gradient(135deg, #2980b9, #3498db);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            margin-top: 30px;
+            border: 3px solid #2980b9;
+        }
+
+        .bitcoin-address {
+            background: white;
+            color: #2980b9;
+            padding: 10px;
+            border-radius: 8px;
+            font-family: monospace;
+            margin: 15px 0;
+            word-break: break-all;
+        }
+
+        .status-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+
+        .status-active { background: #27ae60; }
+        .status-processing { background: #f39c12; }
+        .status-error { background: #e74c3c; }
+
+        .seven-forms {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .form-indicator {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            padding: 10px 5px;
+            text-align: center;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            .neural-map {
+                grid-template-columns: 1fr;
+            }
+            .seven-forms {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌙 Welcome to Dreamland 🌙</h1>
+            <p class="subtitle">Where Your Dreams Are Interpreted Using Advanced Neural Codecs</p>
+            <p style="margin-top: 10px; font-size: 14px;">Powered by AANIC Wearable Brain Technology & DNA Sequencing</p>
+        </div>
+
+        <div class="main-content">
+            <div class="panel">
+                <h2>🧬 DNA Sequence Input</h2>
+                <p>Enter your DNA sequence for personalized dream interpretation:</p>
+                <textarea class="dna-input" id="dnaSequence" placeholder="Enter your DNA sequence (ATCG format)..."></textarea>
+                <button class="btn" onclick="validateDNA()">Validate DNA Sequence</button>
+                <div id="dnaStatus" style="margin-top: 10px;"></div>
+            </div>
+
+            <div class="panel">
+                <h2>💭 Dream Description</h2>
+                <p>Describe your dream in detail:</p>
+                <textarea class="dream-input" id="dreamDescription" placeholder="Tell us about your dream... Include emotions, symbols, people, places, and any significant details..."></textarea>
+                <button class="btn" onclick="interpretDream()">Interpret Dream (1 Bitcoinayt)</button>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h2>🧠 7 Forms of Neural Communication</h2>
+            <div class="seven-forms">
+                <div class="form-indicator">Visual Cortex</div>
+                <div class="form-indicator">Audio Processing</div>
+                <div class="form-indicator">Emotion Center</div>
+                <div class="form-indicator">Memory Bank</div>
+                <div class="form-indicator">Motor Functions</div>
+                <div class="form-indicator">Language Center</div>
+                <div class="form-indicator">Intuition Matrix</div>
+            </div>
+        </div>
+
+        <div class="interpretation-result" id="interpretationResult">
+            <h2>🔮 Dream Interpretation Results</h2>
+            <div id="brainMapAnalysis">
+                <h3>Brain-Dream Map Analysis:</h3>
+                <div class="neural-map">
+                    <div class="brain-region">
+                        <strong>Frontal Cortex</strong>
+                        <p id="frontalAnalysis">Processing...</p>
+                    </div>
+                    <div class="brain-region">
+                        <strong>Temporal Lobe</strong>
+                        <p id="temporalAnalysis">Processing...</p>
+                    </div>
+                    <div class="brain-region">
+                        <strong>Limbic System</strong>
+                        <p id="limbicAnalysis">Processing...</p>
+                    </div>
+                </div>
+            </div>
+            <div id="interpretationText"></div>
+            <div id="dnaCorrelation"></div>
+        </div>
+
+        <div class="payment-section">
+            <h2>💰 Payment Required: 1 Bitcoinayt</h2>
+            <p>To access advanced dream interpretation using our proprietary Brain-Dream Map algorithm</p>
+            <div class="bitcoin-address">Bitcoinayt Address: BTC1DreamLandNeural2025xyz</div>
+            <button class="btn" onclick="processPayment()" style="background: #f39c12;">Confirm Payment</button>
+            <p style="margin-top: 15px; font-size: 14px;">
+                <span class="status-indicator status-processing"></span>
+                Payment verification in progress...
+            </p>
+        </div>
+    </div>
+
+    <script>
+        class DreamInterpreter {
+            constructor() {
+                this.dnaValidated = false;
+                this.paymentConfirmed = false;
+                this.brainRegions = {
+                    frontal: ['logic', 'planning', 'future concerns'],
+                    temporal: ['memory', 'past experiences', 'emotions'],
+                    limbic: ['fear', 'desire', 'survival instincts']
+                };
+                this.dreamSymbols = {
+                    'water': 'emotions, subconscious, life flow',
+                    'flying': 'freedom, transcendence, escape from limitations',
+                    'falling': 'loss of control, anxiety, fear of failure',
+                    'animals': 'instincts, natural desires, untamed aspects',
+                    'death': 'transformation, ending, new beginnings',
+                    'house': 'self, psyche, different levels of consciousness',
+                    'people': 'aspects of personality, relationships, social concerns',
+                    'chase': 'avoidance, running from problems, confrontation needed'
+                };
+            }
+
+            validateDNA() {
+                const dnaInput = document.getElementById('dnaSequence').value.toUpperCase();
+                const validPattern = /^[ATCG\s]+$/;
+                
+                if (!dnaInput) {
+                    this.updateStatus('dnaStatus', 'Please enter a DNA sequence', 'error');
+                    return;
+                }
+                
+                if (!validPattern.test(dnaInput.replace(/\s/g, ''))) {
+                    this.updateStatus('dnaStatus', 'Invalid DNA sequence. Use only A, T, C, G characters', 'error');
+                    return;
+                }
+                
+                this.dnaValidated = true;
+                this.updateStatus('dnaStatus', 'DNA sequence validated successfully!', 'active');
+            }
+
+            interpretDream() {
+                if (!this.dnaValidated) {
+                    alert('Please validate your DNA sequence first!');
+                    return;
+                }
+
+                const dreamText = document.getElementById('dreamDescription').value.toLowerCase();
+                if (!dreamText) {
+                    alert('Please describe your dream!');
+                    return;
+                }
+
+                // Show interpretation result
+                document.getElementById('interpretationResult').style.display = 'block';
+                
+                // Analyze brain regions
+                this.analyzeBrainRegions(dreamText);
+                
+                // Generate interpretation
+                this.generateInterpretation(dreamText);
+                
+                // DNA correlation analysis
+                this.analyzeDNACorrelation();
+            }
+
+            analyzeBrainRegions(dreamText) {
+                setTimeout(() => {
+                    document.getElementById('frontalAnalysis').textContent = 
+                        this.containsKeywords(dreamText, ['future', 'plan', 'work', 'goal']) ? 
+                        'High activity - planning/logical processing detected' : 'Low activity';
+                }, 500);
+
+                setTimeout(() => {
+                    document.getElementById('temporalAnalysis').textContent = 
+                        this.containsKeywords(dreamText, ['remember', 'past', 'childhood', 'memory']) ? 
+                        'High activity - memory consolidation active' : 'Moderate activity';
+                }, 1000);
+
+                setTimeout(() => {
+                    document.getElementById('limbicAnalysis').textContent = 
+                        this.containsKeywords(dreamText, ['fear', 'love', 'angry', 'sad', 'happy']) ? 
+                        'Intense activity - strong emotional processing' : 'Baseline activity';
+                }, 1500);
+            }
+
+            generateInterpretation(dreamText) {
+                let interpretation = '<h3>🔍 Detailed Dream Analysis:</h3>';
+                let symbolsFound = [];
+
+                for (const [symbol, meaning] of Object.entries(this.dreamSymbols)) {
+                    if (dreamText.includes(symbol)) {
+                        symbolsFound.push(`<strong>${symbol.charAt(0).toUpperCase() + symbol.slice(1)}:</strong> ${meaning}`);
+                    }
+                }
+
+                if (symbolsFound.length > 0) {
+                    interpretation += '<h4>Symbols Detected:</h4><ul>';
+                    symbolsFound.forEach(symbol => {
+                        interpretation += `<li>${symbol}</li>`;
+                    });
+                    interpretation += '</ul>';
+                }
+
+                interpretation += '<h4>Neural Codec Analysis:</h4>';
+                interpretation += '<p>Your dream patterns indicate ';
+                
+                if (this.containsKeywords(dreamText, ['chase', 'run', 'escape'])) {
+                    interpretation += 'avoidance behavior patterns. Your subconscious is processing unresolved conflicts.';
+                } else if (this.containsKeywords(dreamText, ['fly', 'soar', 'float'])) {
+                    interpretation += 'liberation and transcendence themes. You seek freedom from current limitations.';
+                } else if (this.containsKeywords(dreamText, ['water', 'ocean', 'river'])) {
+                    interpretation += 'emotional processing and cleansing. Your psyche is working through feelings.';
+                } else {
+                    interpretation += 'complex symbolic processing. Multiple neural pathways are active.';
+                }
+                
+                interpretation += '</p>';
+
+                setTimeout(() => {
+                    document.getElementById('interpretationText').innerHTML = interpretation;
+                }, 2000);
+            }
+
+            analyzeDNACorrelation() {
+                setTimeout(() => {
+                    const dnaSequence = document.getElementById('dnaSequence').value;
+                    let correlation = '<h4>🧬 DNA-Dream Correlation:</h4>';
+                    
+                    // Simulate genetic predisposition analysis
+                    const gcContent = this.calculateGCContent(dnaSequence);
+                    
+                    if (gcContent > 50) {
+                        correlation += '<p><strong>Genetic Predisposition:</strong> High GC content suggests enhanced memory consolidation during REM sleep.</p>';
+                    } else {
+                        correlation += '<p><strong>Genetic Predisposition:</strong> Balanced nucleotide composition indicates normal dream processing patterns.</p>';
+                    }
+                    
+                    correlation += `<p><strong>Neural Efficiency Score:</strong> ${Math.floor(Math.random() * 30) + 70}%</p>`;
+                    correlation += '<p><strong>Recommendation:</strong> Continue dream journaling for enhanced self-awareness.</p>';
+                    
+                    document.getElementById('dnaCorrelation').innerHTML = correlation;
+                }, 3000);
+            }
+
+            calculateGCContent(sequence) {
+                const cleanSeq = sequence.replace(/\s/g, '').toUpperCase();
+                const gcCount = (cleanSeq.match(/[GC]/g) || []).length;
+                return (gcCount / cleanSeq.length) * 100;
+            }
+
+            containsKeywords(text, keywords) {
+                return keywords.some(keyword => text.includes(keyword));
+            }
+
+            updateStatus(elementId, message, status) {
+                const element = document.getElementById(elementId);
+                element.innerHTML = `<span class="status-indicator status-${status}"></span>${message}`;
+            }
+
+            processPayment() {
+                // Simulate payment processing
+                alert('Payment processing initiated. In a real system, this would integrate with blockchain payment gateway.');
+                this.paymentConfirmed = true;
+                
+                // Update payment status
+                document.querySelector('.payment-section p:last-child').innerHTML = 
+                    '<span class="status-indicator status-active"></span>Payment confirmed - Full analysis unlocked!';
+            }
+        }
+
+        // Initialize the dream interpreter
+        const dreamInterpreter = new DreamInterpreter();
+
+        // Global functions for HTML onclick events
+        function validateDNA() {
+            dreamInterpreter.validateDNA();
+        }
+
+        function interpretDream() {
+            dreamInterpreter.interpretDream();
+        }
+
+        function processPayment() {
+            dreamInterpreter.processPayment();
+        }
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add some animation effects
+            const panels = document.querySelectorAll('.panel');
+            panels.forEach((panel, index) => {
+                panel.style.animationDelay = `${index * 0.1}s`;
+            });
+        });
+    </script>
+</body>
+</html>
